@@ -15,15 +15,31 @@ So, clone the project, and extract all files in the CollectorLaunch folder, on t
 
 ### 2. Configuration : 
 In this collector we've added two principal features :
-* #####Working in both HTTP/HTTPS :
+##### 2.1  Working in both HTTP/HTTPS :
+
 As a default behavior, this collector works in a http mode. To enable https we must provide one file and 3 options : 
      * A certificate file in a JKS (Java-Key-Store) format (we can test by creating a self-signed certificate)
-     * A path to the JKS 
-     * The password of the JKS  
+`keytool -genkey -keyalg RSA -alias selfsigned -keystore keystore.jks -storepass password -validity 360 -keysize 2048`
+     * The password of the JKS 
+     * The password of the certificate
+  
+These options must be writen in the main configuration file **`collector5.conf`**
+
+```     
+ certificate{
+file-password = "JKS_PASSWORD"
+path-to-certificate = "JKS_PATH"
+keystore-password = "KEYSTORE_PASSWORD"
+     } 
+```
 
 
 
 
-* Making id-matching
+##### 2.2 Making id-matching :
+The id matching is made via a matching plateform.
+**How it works ?**
+In a classic case (without matching plateform), events are handled directly by our collector. (the traker is configured to fire events to a specific ip-adress and port).
+To enable id-matching, events must transit by the plateform before being redirected to our collector. 
 
  
