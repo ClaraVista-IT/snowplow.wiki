@@ -38,8 +38,24 @@ keystore-password = "KEYSTORE_PASSWORD"
 
 ##### 2.2 Making id-matching :
 The id matching is made via a matching plateform.
+
 **How it works ?**
+
 In a classic case (without matching plateform), events are handled directly by our collector. (the traker is configured to fire events to a specific ip-adress and port).
-To enable id-matching, events must transit by the plateform before being redirected to our collector. 
+
+To enable id-matching, events must transit by the plateform before being redirected to our collector. Meanwhile, the plateform injects a cookie to the origin and attach his value to the request to be sent to our collector.
+
+So the value of the injected cookie is added as an event argument to the http request key-value.
+(the key depends on the matching plateform ).
+
+**Goal**
+Our goal is to be able to handle these requests, extract the matching cookie value, extract our cookie and flush the result to a Kinesis stream.
+
+**Configuration**
+
+
+
+ 
+
 
  
