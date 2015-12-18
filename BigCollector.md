@@ -18,10 +18,13 @@ In this collector we've added two principal features :
 ##### 2.1  Working in both HTTP/HTTPS :
 
 As a default behavior, this collector works in a http mode. To enable https we must provide one file and 3 options : 
-     * A certificate file in a JKS (Java-Key-Store) format (we can test by creating a self-signed certificate)
+
+
+  * A certificate file in a JKS (Java-Key-Store) format (we can test by creating a self-signed certificate)
 `keytool -genkey -keyalg RSA -alias selfsigned -keystore keystore.jks -storepass password -validity 360 -keysize 2048`
-     * The password of the JKS 
-     * The password of the certificate
+  * The password of the JKS 
+
+  * The password of the certificate
   
 These options must be writen in the main configuration file **`collector5.conf`**
 
@@ -49,9 +52,24 @@ So the value of the injected cookie is added as an event argument to the http re
 (the key depends on the matching plateform ).
 
 **Goal**
+
 Our goal is to be able to handle these requests, extract the matching cookie value, extract our cookie and flush the result to a Kinesis stream.
 
+
 **Configuration**
+
+In the configuration file we must provide :
+
+* The key of the cookie value
+
+```
+redirect{
+        # Boolean value (true/false)
+        allow-redirect = false
+        path-to-redirect = ""
+        redirect-id = ""
+        }
+```
 
 
 
